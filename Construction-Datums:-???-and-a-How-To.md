@@ -78,3 +78,13 @@ If Co_AMOUNT is set for a step, permanence is enabled, or Co_KEEP is included in
 When an atom is added, it gets an assoc text index in the used_atoms list so you know which step an item was used on, and which item a step was completed with. This is done in two ways:
  - For one-directional datums, the index is a text version of the step number.
  - For reversible datums, the index is a text version of the step number followed by either a "+" if the step is in the forward direction, or a "-" if it's in the reverse direction.
+
+## Custom actions
+
+The custom_action proc is called when a step completes, and allows for specified behaviour to occur. The basic form of the proc plays the tool sounds when a specific tool is used, and generates the on-completion construction message. You might want to add additional behaviour to this proc, such as icon_state changes, custom sounds or effects, and so on.
+
+## Completion
+
+There are two things important to how a construction datum completes: the result var, and the spawn_result() proc.
+The result var is a typepath. Its default use is in spawning the desired atom when all the datum steps are finished.
+The spawn_result proc is what does this spawning. It also deletes the holder atom. If you want to add behaviour for when a datum finishes, this is the place to do it.
