@@ -32,8 +32,11 @@ Over time, these macros depreciated and got replaced by a newer, fancier CSS-sty
     "<span class='notice'>The doctor applies some medicine to Griff McShirt's eyes.</span>"
 
 However, work has to be done to replace a lot of old color macros with the new standard, as well as prevent new color macros from being added in over the newer style. Old \red and \blue macros should be replaced with one of the following appropriate span classes:
-- notice
-- rose
-- warning
-- danger
-- sinister
+- attack - The red attack message, used primarily for attacks only or direct messages of denial
+- warning - Used during the failure of an action or as a response to an action ex: "access denied". It is the same as attack but italicized.
+- danger - Used to express direct danger to the player, a stronger form of warning. It is attack but italicized and bolded.
+- sinister - Used in select circumstances for text from particularly 'evil' things such as narsie
+- info - Used for giving descriptive information to the player, used in examine text primarily.
+- notice - The counterpart to warning, usually gives player information when an action is successful, used for giving a player notice of something.
+- bnotice - Bolded form of notice, for when notice just isn't going to get the message across
+- rose - Rarely used, except in certain circumstances.
