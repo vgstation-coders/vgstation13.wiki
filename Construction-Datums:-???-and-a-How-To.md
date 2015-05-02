@@ -66,3 +66,15 @@ These sublists are each their own kind of step, having amount requirements, vali
 ## The message formatting
 
 The reason the messages are formatted in such an odd way is that the datum auto-formats the messages for the observers and the user of the construction step. {USER} is replaced by the user's name for people watching, and by "You" for the user. {s} is replaced by "s" for watchers, and is deleted for the user. {HOLDER} is the holder atom's name, always.
+
+## Permanence and atom storage
+
+Permanence is a construction datum var (not included in steps) that causes it to store all atoms used. Co_KEEP has a similar function, but only enables it for the steps specified.
+
+If Co_AMOUNT is set for a step, permanence is enabled, or Co_KEEP is included in the step - and the step is not adding from a stack or using a welder - the used atom is kept to be referenced later, rather than just  deleted. The user is made to drop the item into the holder atom, and it's added as an entry to used_atoms.
+
+### Indexes in used_atoms
+
+When an atom is added, it gets an assoc text index in the used_atoms list so you know which step an item was used on, and which item a step was completed with. This is done in two ways:
+ - For one-directional datums, the index is a text version of the step number.
+ - For reversible datums, the index is a text version of the step number followed by either a "+" if the step is in the forward direction, or a "-" if it's in the reverse direction.
