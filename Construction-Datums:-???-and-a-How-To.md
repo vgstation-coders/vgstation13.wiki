@@ -44,3 +44,25 @@ Let's break this down a little
    - The message put out when the user begins a step with a delay.
  - Co_VIS_MSG
    - The message put out when a step is completed.
+
+Other tags that might be used include
+ - Co_KEEP
+   - Stores the used atom, even if permanence is set to 0. If permanence is set to 1, this is redundant.
+ - Co_TAKE
+   - Causes stacks and welders to be dropped like other atoms when used in steps with Co_AMOUNT, instead of having their custom behaviour.
+
+A tag you will never use is Co_MAX_AMOUNT. It's set automatically by a proc, and is only used by reversible datums to reset Co_AMOUNT values.
+
+### Reversible steps
+
+For reversibles, the steps look a little different. Co_DESC remains in the base list, but things like Co_KEY, Co_AMOUNT, and instructions that only matter in one direction are moved into two sub-lists:
+
+    list(Co_DESC = "It's got no fans.",
+        Co_NEXTSTEP = list(......),
+        Co_BACKSTEP = list(......))
+
+These sublists are each their own kind of step, having amount requirements, valid atom types, and so on.
+
+## The message formatting
+
+The reason the messages are formatted in such an odd way is that the datum auto-formats the messages for the observers and the user of the construction step. {USER} is replaced by the user's name for people watching, and by "You" for the user. {s} is replaced by "s" for watchers, and is deleted for the user. {HOLDER} is the holder atom's name, always.
