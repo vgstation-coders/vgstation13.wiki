@@ -76,4 +76,117 @@ Will turn out this:
 
 ![An image of a multitool menu with format_tag() in action.](http://i.imgur.com/eq0Yfl4.png)
 
-//TO BE CONTINUED WITH MOAR STUFF
+## Other HREFs
+### set_frequency
+Due to the way radio connections are coded, a certain proc needs to be called for a change in the frequency var of an object to take effect (you can't specify the var name, it is always assumed to be frequency.), radio related machinery has this code in initialize().
+
+Using set_frequency will automatically re-initialize() the object.
+
+The number associated with set_frequency will determine what the frequency should be set to, if it is -1, the user can manually enter it.
+
+So yes, you people out there that understand Jscript can set the frequency through a fancier HTML box.
+
+**Example:**
+```HTML
+	<ul>
+		<li><b>Frequency:</b> <a href="?src=\ref[src];set_freq=-1">[format_frequency(frequency)] GHz</a> (<a href="?src=\ref[src];set_freq=[1439]">Reset</a>)</li>
+		<li>[format_tag("ID Tag","id_tag")]</li>
+	</ul>
+
+```
+
+
+## More advanced stuff
+### \* multitool_topic(var/mob/user, var/list/href_list, var/obj/O)
+
+If simple var setting isn't good enough for you, you'll want to add extra hrefs to Topic(), however, you should use multitool_topic() for any HREFs in a multitool menu, why?
+
+* You can re-initialize the object via return values.
+* You can update the multitool menu via return values.
+* It will check if the user actually has a multitool and he isn't a HREF exploiting prick.
+
+**Params:**
+* **var/mob/user:** User, duh.
+* **var/list/href_list:** list of HREFs passed down from Topic().
+* **var/obj/O:** The object in the multitool's buffer, don't use this for linkin though, we'll get to that!
+
+**Should return:**
+* **MT_UPDATE:** Will make the multitool menu update, if possible.
+* **MT_REINIT:** Will make the object re-initialize().
+* **MT_UPDATE|MT_REINIT:** Both of the above.
+* **MT_ERROR:** Well something went wrong now didn't it? Causes re initialization and menu updating from internal HREFs to cancel, practical use is... None?
+
+**Example:**
+```DM
+/obj/machinery/air_sensor/multitool_topic(var/mob/user, var/list/href_list, var/obj/O)
+	. = ..()
+	if(.)
+		return .
+
+	if("toggle_out_flag" in href_list)
+		var/bitflag_value = text2num(href_list["toggle_out_flag"])//this is a string normally
+		if(!test_bitflag(bitflag_value) && bitflag_value <= 32) //Here to prevent breaking the sensors with HREF exploits
+			return 0
+		if(output&bitflag_value)//the bitflag is on ATM
+			output &= ~bitflag_value
+		else//can't not be off
+			output |= bitflag_value
+		return MT_UPDATE
+
+```
+
+### Linking
+Multitool menus support hooks for linking machinery together a la telecomms, to set this up for your obj, you will need to override the following procs:
+* linkMenu
+* canLink
+* isLinkedWith
+* linkWith
+* unlinkFrom
+
+### * linkMenu(var/obj/O)
+**Params:** 
+* **var/obj/O:** The object in the multitool's buffer.
+
+**Should return:**
+Valid HTML markup for the linking menu, note that flush buffer/add to buffer will always be shown.
+
+**Example:**
+```DM
+/obj/machinery/computer/general_air_control/linkMenu(var/obj/O)
+		var/dat=""
+		if((istype(O,/obj/machinery/air_sensor) || istype(O, /obj/machinery/meter)) && !isLinkedWith(O))
+			dat += " <a href='?src=\ref[src];link=1'>\[New Sensor\]</a> "
+		return dat
+```
+**NOTE:** You can add additional context to the HREFs, this additional context will be available in other link-related procs.
+
+### * canLink(var/obj/O, var/link/context)
+**Params:** 
+* **var/obj/O:** The object in the multitool's buffer.
+* **var/link/context:** Any additional passed on from linkMenu's HREFs.
+
+**Returns:** 1 if linking should be possible with the provided params, do any sanity here.
+
+### * isLinkedWith(var/obj/O)
+**Params:** 
+* **var/obj/O:** The object in the multitool's buffer.
+
+**Returns:** 1 if the object O is already linked with the src.
+
+### * linkWith(var/obj/O, var/link/context)
+**Params:** 
+* **var/obj/O:** The object in the multitool's buffer.
+* **var/link/context:** Any additional passed on from linkMenu's HREFs.
+
+This is where the action happens, use this proc to actually link the obj to the src, what linking implies is up to you.
+
+**Returns:** 1 if the linking was successfull, else 0.
+
+### * unlinkFrom(var/mob/user, var/obj/buffer)
+**Params:** 
+* **var/mob/user:** If you can't figure this one out, then you probably didn't understand most of the rest of this page.
+* ** var/obj/buffer:** The object in the multitool's buffer.
+
+This is where objects are unlinked.
+
+**Returns:** 1 if the unlinking was successfull, else 0.
