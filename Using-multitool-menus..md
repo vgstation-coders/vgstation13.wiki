@@ -12,17 +12,10 @@ Other examples include :
 Procs with a '\*' in front of them should be overriden.
 
 **NOTE:** Don't ask me why but N3X15 placed half the code under /obj and the other half under /obj/machinery, objs only have the code for the basic UI, I don't even know why either.
+
+To have multitool menus enabled on your machine, simply add the `MULTITOOL_MENU` bitflag to machine_flags on your machine.
 ## basic procs
 These are the basic procs and code you're gonna need to setup the multitool menu:
-### update_multitool_menu(user)
-Use this proc to open the multitool menu, while the name does imply also updating it, that's handled for you.
-The most common place to call this proc is in attackby;
-```DM
-/obj/machinery/yourmachine/attackby(var/obj/item/W as obj, var/mob/user as mob)
-   if(ismultitool(W))
-      update_multitool_menu(user)
-      return 1
-```
 Now, using this code as is will just open a blank multitool menu, let's see how to add some stuff to it:
 ### * multitool_menu(var/mob/user, var/obj/item/device/multitool/P)
 **Params:**
@@ -111,10 +104,10 @@ If simple var setting isn't good enough for you, you'll want to add extra hrefs 
 * **var/obj/O:** The object in the multitool's buffer, don't use this for linkin though, we'll get to that!
 
 **Should return:**
-* **MT_UPDATE:** Will make the multitool menu update, if possible.
-* **MT_REINIT:** Will make the object re-initialize().
-* **MT_UPDATE|MT_REINIT:** Both of the above.
-* **MT_ERROR:** Well something went wrong now didn't it? Causes re initialization and menu updating from internal HREFs to cancel, practical use is... None?
+* **`MT_UPDATE`:** Will make the multitool menu update, if possible.
+* **`MT_REINIT`:** Will make the object re-initialize().
+* **`MT_UPDATE|MT_REINIT`:** Both of the above.
+* **`MT_ERROR`:** Well something went wrong now didn't it? Causes re initialization and menu updating from internal HREFs to cancel, practical use is... None?
 
 **Example:**
 ```DM
