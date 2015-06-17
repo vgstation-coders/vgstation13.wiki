@@ -153,7 +153,7 @@ Valid HTML markup for the linking menu, note that flush buffer/add to buffer wil
 ```
 **NOTE:** You can add additional context to the HREFs, this additional context will be available in other link-related procs.
 
-### * canLink(var/obj/O, var/link/context)
+### * canLink(var/obj/O, var/list/context)
 **Params:** 
 * **var/obj/O:** The object in the multitool's buffer.
 * **var/link/context:** Any additional passed on from linkMenu's HREFs.
@@ -178,7 +178,7 @@ This is where the action happens, use this proc to actually link the obj to the 
 ### * unlinkFrom(var/mob/user, var/obj/buffer)
 **Params:** 
 * **var/mob/user:** If you can't figure this one out, then you probably didn't understand most of the rest of this page.
-* ** var/obj/buffer:** The object in the multitool's buffer.
+* **var/obj/buffer:** The object in the multitool's buffer.
 
 This is where objects are unlinked.
 
