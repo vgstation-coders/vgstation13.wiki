@@ -175,10 +175,18 @@ This is where the action happens, use this proc to actually link the obj to the 
 
 **Returns:** 1 if the linking was successfull, else 0.
 
+### * getLink(var/idx)
+**Params:**
+* **var/idx:** The index of the atom to get a reference to.
+
+Used to get a reference to objects linked to this one, uses a numerical index, which is placed in the HTML interface.
+
+**Returns:** A reference to the object, based on the index.
+
 ### * unlinkFrom(var/mob/user, var/obj/buffer)
 **Params:** 
 * **var/mob/user:** If you can't figure this one out, then you probably didn't understand most of the rest of this page.
-* **var/obj/buffer:** The object in the multitool's buffer.
+* **var/obj/buffer:** The object unlink from.
 
 This is where objects are unlinked.
 
