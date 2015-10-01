@@ -1,5 +1,7 @@
 This page is intended to list all types defined in our code (Bleeding-Edge branch).
 
+**This page is extremely work in progress**
+
 ## Global procs:
 Path            | Quick description
 ----------------|------------------------
