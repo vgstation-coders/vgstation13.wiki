@@ -1,0 +1,3 @@
+## Make sure you clean the map before submitting changes.
+
+Inside your repository you will find vgstation/maptools folder.  It contains **1prepare_map.bat** and **2clean_map.bat** .  Prepare map should be run _before_ making any changes.  It makes a copy of the existing maps. Proceed and save your work.  Immediately after saving, run 2clean_map.bat .  It will replace any unintended changes by merging your work with the existing map.  It will then be ready to commit. If this process is not done, your PR will unintentionally change thousands of lines of the map and be rejected.
