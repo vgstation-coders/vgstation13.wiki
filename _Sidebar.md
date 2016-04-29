@@ -1,7 +1,7 @@
 Code documentation
  - [[Coding standards|Coding standards for /vg/station13]]
  - [[Destroy() procs|Coding Destroy() procs]]
- - [[Construction datums|Construction-Datums:-%3F%3F%3F-and-a-How-To]]
+ - [[Construction datums|Construction-Datums:-???-and-a-How-To]]
  - [[Events|Events:-writing-less-shit-code]]
  - [[Machine flags and attackby|Machine-flags-&-attackby:-How-to-operate-the-general-code]]
  - [[Mapping|Mapping-and-you.]]
