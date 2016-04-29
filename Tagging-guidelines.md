@@ -1,0 +1,35 @@
+# Tagging guidelines
+This is a guide on what tags mean  and when to apply them.
+
+##Tags
+In no particular order:
+
+### Balance
+This tag belongs on any PR which changes the balance of an item or system in the game that the players may use to their advantage or disadvantages players.
+
+### Dicussion
+This tag should be used primarily on issues which are the basis for discussions such as brainstorming or gathering feedback.
+
+### Controversial
+This tag should be applied to any PR or issue that the community cannot agree about. For example, if two equal groups cannot agree on if xenos are OP.
+
+### Gameplay/Flow
+This tag applies primarily to PRs that alter the overarching design of the game (economy, departmental overhauls/additions/removals)
+
+### Bug/Fix
+Issues with this tag document bugs, and PRs with this tag fix bugs.
+
+### Runtime Log
+Issues with this tag document runtimes with included runtime logs. PRs should probably not be tagged with this, but if they are it's because they're fixing related issues with runtimes.
+
+### Needs Review
+This tag describes PRs that need code review by one or more experienced coders to check for flaws in the code itself.
+
+### Needs Final Decision
+This tag means that the PR has been reviewed by one or more people, but has been left open due to other concerns (controversy, for example)
+
+### DO NOT MERGE
+This tag is used to describe PRs that have flaws that should prevent them from being merged before they are fixed.
+
+### Needs Fixing
+Largely redundant with Do Not Merge, mainly useful for things like WIP PRs.
