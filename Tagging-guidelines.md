@@ -8,7 +8,7 @@ In no particular order:
 This tag belongs on any PR which changes the balance of an item or system in the game that the players may use to their advantage or disadvantages players.
 
 ### Dicussion
-This tag should be used primarily on issues which are the basis for discussions such as brainstorming or gathering feedback.
+This tag should be used primarily on issues which are the basis for discussions such as brainstorming or gathering feedback. Also used for PRs that turn into debates.
 
 ### Controversial
 This tag should be applied to any PR or issue that the community cannot agree about. For example, if two equal groups cannot agree on if xenos are OP.
