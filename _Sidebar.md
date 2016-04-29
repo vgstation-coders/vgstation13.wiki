@@ -12,7 +12,7 @@ Tags
  - [Balance](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#balance)
  - [Discussion](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#dicussion)
  - [Controversial](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#controversial)
- - [Gameplay/Flow](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#gameplayflow)
+ - [Gameplay/Gamemode](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#gameplaygamemode)
  - [Runtime Log](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#runtime-log)
  - [Needs Review](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#needs-review)
  - [Needs Final Decision](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#needs-final-decision)
