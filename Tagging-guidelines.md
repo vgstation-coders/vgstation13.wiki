@@ -13,7 +13,7 @@ This tag should be used primarily on issues which are the basis for discussions 
 ### Controversial
 This tag should be applied to any PR or issue that the community cannot agree about. For example, if two equal groups cannot agree on if xenos are OP.
 
-### Gameplay/Flow
+### Gameplay/Gamemode
 This tag applies primarily to PRs that alter the overarching design of the game (economy, departmental overhauls/additions/removals)
 
 ### Bug/Fix
