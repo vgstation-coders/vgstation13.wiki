@@ -5,9 +5,9 @@ This is a guide on what tags mean  and when to apply them.
 In no particular order:
 
 ### Balance
-This tag belongs on any PR which changes the balance of an item or system in the game that the players may use to their advantage or disadvantages players.
+This tag belongs on any PR which changes the game balance of an item, ability, system, etc. It doesn't necessarily need to be balance regarding player vs. player interactions, it can be as simple as 'makes the autolathe faster'. Discussions about game balance also should have this tag.
 
-### Dicussion
+### Discussion
 This tag should be used primarily on issues which are the basis for discussions such as brainstorming or gathering feedback. Also used for PRs that turn into debates.
 
 ### Controversial
