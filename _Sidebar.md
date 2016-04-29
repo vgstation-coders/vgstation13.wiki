@@ -7,14 +7,13 @@ Code documentation
  - [[Mapping|Mapping-and-you.]]
  - [[Multitool Menus|Using multitool menus.]]
 
-Tags
-[[Tagging guidelines|Tagging-guidelines]]
- - [Balance](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#balance)
- - [Discussion](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#dicussion)
- - [Controversial](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#controversial)
- - [Gameplay/Gamemode](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#gameplaygamemode)
- - [Runtime Log](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#runtime-log)
- - [Needs Review](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#needs-review)
- - [Needs Final Decision](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#needs-final-decision)
- - [DO NOT MERGE](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#do-not-merge)
- - [Needs Fixing](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#needs-fixing)
+Tags and [[Tagging guidelines|Tagging-guidelines]]
+ - [[Balance|Tagging-guidelines#balance]]
+ - [[Discussion|Tagging-guidelines#dicussion]]
+ - [[Controversial|Tagging-guidelines#controversial]]
+ - [[Gameplay/Gamemode|Tagging-guidelines#gameplaygamemode]]
+ - [[Runtime Log|Tagging-guidelines#runtime-log]]
+ - [[Needs Review|Tagging-guidelines#needs-review]]
+ - [[Needs Final Decision|Tagging-guidelines#needs-final-decision]]
+ - [[DO NOT MERGE|Tagging-guidelines#do-not-merge]]
+ - [[Needs Fixing|Tagging-guidelines#needs-fixing]]
