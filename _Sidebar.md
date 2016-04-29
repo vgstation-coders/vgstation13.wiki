@@ -1,3 +1,4 @@
+Tags
  - [Balance](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#balance)
  - [Discussion](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#dicussion)
  - [Controversial](https://github.com/d3athrow/vgstation13/wiki/Tagging-guidelines#controversial)
