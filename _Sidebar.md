@@ -1,5 +1,5 @@
 Code documentation
- - [[Coding standards|Coding standards for /vg/station13]]
+ - [[Coding standards|Coding standards for vgstation13]]
  - [[Destroy() procs|Coding Destroy() procs]]
  - [[Construction datums|Construction-Datums:-???-and-a-How-To]]
  - [[Events|Events:-writing-less-shit-code]]
