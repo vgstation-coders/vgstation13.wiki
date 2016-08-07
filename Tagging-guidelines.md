@@ -20,6 +20,12 @@ This tag applies primarily to PRs that alter the overarching design of the game 
 ### Bug/Fix
 Issues with this tag document bugs, and PRs with this tag fix bugs.
 
+### Oversight
+Issues with this tag involve cases where the code is functioning correctly but interaction of objects is producing emergent bad behaviour that should be fixed.
+
+#### What's the difference?
+Bugs are code issues - they can be anything from poorly written logic to a lack of sanity, but they mean that the code doesn't do what the writer expects it to. Oversights are not caused by bad code - they are caused by code interaction, when two systems come together to do something that we expect in each system, but together are an issue.
+
 ### Runtime Log
 Issues with this tag document runtimes with included runtime logs. PRs should probably not be tagged with this, but if they are it's because they're fixing related issues with runtimes.
 
