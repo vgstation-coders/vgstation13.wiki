@@ -92,7 +92,7 @@ No usage of labels and `goto`. Labelled loops are fine, but discouraged.
 
 ### Indentation & alignment
 
-You should try to avoid indenting code as much as possible.
+[You should try to avoid indenting code as much as possible.](http://c2.com/cgi/wiki?ArrowAntiPattern)
 This is bad:
 ``` DM
 /obj/myobject/attackby(var/obj/item/W, var/mob/user)
@@ -101,8 +101,8 @@ This is bad:
     else
         otherthing()
 ```
-(cant say I always agree with this, it's too situational to be a rule)
-This is good:
+
+This is better:
 ``` DM
 /obj/myobject/attackby(var/obj/item/W, var/mob/user)
     if (istype(W, /obj/item/device/multitool))
