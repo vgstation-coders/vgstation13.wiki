@@ -42,7 +42,7 @@ This: `var/obj/A` is worse than `var/obj/machinery/A` when the code only expects
 
 Constant variables (`/const`) should never be used, use `#define`s instead.
 
-Temporary variables (`/tmp`) should be used where applicable. (Example: a machine variable which references the mob that is currently using it.)
+<s>Temporary variables (`/tmp`) should be used where applicable. (Example: a machine variable which references the mob that is currently using it.)</s>
 
 When making a variable a list which contains only a single type of object, the variable type should correctly represent this. (`var/list/obj/machinery/machines` vs `var/list/machines`)
 
@@ -82,7 +82,7 @@ Should instead be
 
 Accessing global variables should use `global.` to make it more clear that the variable is global.
 
-You should never use `src.` when accessing variables or procs on the `src` object, as it is always implied.
+You should never use `src.` when accessing variables or procs on the `src` object, as it is always implied, unless there is a code reason, such as variable ambiguity.
 
 ## Formatting
 All statements, conditionals, and loops should be on their own lines. Especially long conditionals should be broken up by the \ separator and put onto multiple lines for readability. A good guide is no more than 4 conditional statements per line.
@@ -119,7 +119,10 @@ There should be a space between all binary (=, ==, <(=), >(=), !=) and trinary (
 
 There should also be a space between control flow keywords and their parenthesis: `if (var)`
 
-Code should be aligned if it improves readability. However it should be aligned with spaces in this case, to prevent the alignment breaking on different tab sizes.
+Code should be manually aligned if it improves readability. However it should be aligned with spaces in this case, to prevent the alignment breaking on different tab sizes. This only applies to decorative alignment: indentation is done by tabs as above.
+
+### Line terminators
+While the semicolon is a legal line terminator for DM, it is entirely redundant. Lines should not end with a semicolon.
 
 ## Proc usage
 You should always use helper procs or macros instead of writing code from scratch. This improves maintainability a ton.
