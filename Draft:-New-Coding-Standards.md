@@ -47,7 +47,7 @@ Constant variables (`/const`) should never be used, use `#define`s instead.
 When making a variable a list which contains only a single type of object, the variable type should correctly represent this. (`var/list/obj/machinery/machines` vs `var/list/machines`)
 
 ### Proc variables
-While defining variables in procs with the same name as variables on the `src` object is allowed, this should not be done because it makes the code harder to need and understand.
+While defining variables in procs with the same name as variables on the `src` object is allowed, this should not be done because it makes the code harder to read and understand.
 
 #### Parameters
 While using `var/` is optional in proc parameters, it should be used anyways. The rules for var typing also apply to proc parameters: types should be as specific as possible.
@@ -153,6 +153,7 @@ Alongside the above, there are also some other standards we enforce:
 * No spaces around the `=` sign in an element's attributes.
 * There must always be **single** quotes around the values of attributes.
 * Using the `style` attribute is not allowed.
+* Self-closing HTML tags must end in ` />`, including a space before the `/`.
 
 ### IE 8, BYOND, and UTF-8.
 #### IE 8
