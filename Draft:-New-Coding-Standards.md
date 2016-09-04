@@ -97,7 +97,7 @@ You should never use `src.` when accessing variables or procs on the `src` objec
 ## Formatting
 All statements, conditionals, and loops should be on their own lines. Especially long conditionals should be broken up by the \ separator and put onto multiple lines for readability. A good guide is no more than 4 conditional statements per line.
 
-No usage of labels and `goto`. Labelled loops are fine, but discouraged.
+No usage of labels and `goto`. Labelled loops are also forbidden.
 
 
 ### Indentation & alignment
