@@ -32,9 +32,6 @@ Issues with this tag document runtimes with included runtime logs. PRs should pr
 ### Needs Review
 This tag describes PRs that need code review by one or more experienced coders to check for flaws in the code itself.
 
-### Needs Final Decision
-This tag means that the PR has been reviewed by one or more people, but has been left open due to other concerns (controversy, for example)
-
 ### DO NOT MERGE
 This tag is used to describe PRs that have flaws that should prevent them from being merged before they are fixed.
 
