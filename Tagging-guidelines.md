@@ -99,7 +99,7 @@ Someone didn't give much information at all when they made an issue.
 This tag describes PRs that need code review by one or more experienced coders to check for flaws in the code itself.
 
 ### Needs Spritework
-Spriters assemble.
+Spriters, assemble!
 
 ### Not a Bug
 The issue isn't a bug. However, it may still need fixing or adjustment.
