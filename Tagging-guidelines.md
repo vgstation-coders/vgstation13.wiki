@@ -45,7 +45,7 @@ As-is, the issue described or something added in the PR is exploitable by malcon
 Something that used to be there but is now gone.
 
 ### Feature Request
-Something that someone is asking be coded that likely doesn't exist yet.
+Something that someone is asking be coded that likely doesn't exist yet. Replaced by the tag "WYCI" when it applies.
 
 ### File Cleanup
 Bringing code up to standards without actually changing anything (or much, depending on what's changing) on the game side of things. Can also be applied to someone sorting DMIs by icon_state or whatever.
@@ -161,4 +161,4 @@ Someone can't reliably reproduce this issue when they follow the steps provided.
 Update the wiki either before or after the merge.
 
 ### WYCI
-When You Code It. This means that likely, nobody is gonna do it for you. 
+When You Code It. A feature request that (probably) nobody will code for you.
