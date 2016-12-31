@@ -57,7 +57,7 @@ This tag applies primarily to PRs that alter the overarching design of the game 
 This issue/PR is in relation to the chat system we're currently using.
 
 ### Grammar / Formatting
-Complains about words (issues) or changes words (PR).
+Complains about words (issues) or changes words (PR). Also applies to changes in formatting, such as changing text from red to red and bold.
 
 ### Honk
 Honk.
