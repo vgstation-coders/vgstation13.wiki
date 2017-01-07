@@ -157,6 +157,9 @@ This means the things you can see that aren't IC, such as your inventory, HUDs, 
 ### Unable to Reproduce
 Someone can't reliably reproduce this issue when they follow the steps provided.
 
+### Unfulfilled Feature Request
+Feature requests over a year old that no one showed any interest in coding, have been fulfilled without realizing the issue existed, or are no longer relevant to the server.
+
 ### Update Wiki
 Update the wiki either before or after the merge.
 
