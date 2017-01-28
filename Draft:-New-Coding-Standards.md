@@ -42,8 +42,6 @@ This: `var/obj/A` is worse than `var/obj/machinery/A` when the code only expects
 
 Constant variables (`/const`) should never be used, use `#define`s instead.
 
-<s>Temporary variables (`/tmp`) should be used [where applicable.](www.byond.com/docs/ref/#tmp)</s>
-
 When making a variable a list which contains only a single type of object, the variable type should correctly represent this. (`var/list/obj/machinery/machines` vs `var/list/machines`)
 
 ### Proc variables
