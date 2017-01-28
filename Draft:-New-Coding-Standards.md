@@ -146,9 +146,6 @@ All systems and implementations should strive to be designed with Byond's object
 
 # Other languages.
 ## HTML
-All HTML code needs to be [HTML5 and W3C compliant.](https://validator.w3.org/).
-
-Alongside the above, there are also some other standards we enforce:
 * HTML tags must be fully lowercase.
 * No spaces around the `=` sign in an element's attributes.
 * There must always be **single** quotes around the values of attributes.
@@ -167,4 +164,4 @@ While BYOND itself uses [Windows-1252](https://en.wikipedia.org/wiki/Windows-125
 
 To get to the point: all HTML interfaces **must** specify **UTF-8** as charset in the HTML (`<meta http-equiv="content-type" charset="utf-8" />`). The code files that generate the interface **must** be encoded as UTF-8.
 
-**Note**: While this is nice, chat and UI frameworks like NanoUI and HTML Interface **do not support this**, and while you should still encode the file as UTF-8, you should not use any characters which are not in Windows-1252 or have a different position in Windows-1252 from UTF-8. See [this table](https://en.wikipedia.org/wiki/Windows-1252#Code_page_layout) for reference.
+**Note**: While this is nice, UI frameworks like NanoUI and HTML Interface **do not support this**, and while you should still encode the file as UTF-8, you should not use any characters outside of strict 7-bit ASCII.
