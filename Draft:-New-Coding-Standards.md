@@ -78,7 +78,7 @@ Should instead be
 
 ``` DM
 #define UNSTAMPED    0
-#define STAMPED        2
+#define STAMPED      2
 
 /obj/item/stamp
     var/stamp_stage = UNSTAMPED
@@ -126,12 +126,12 @@ All indentation should be done by hard tabs. This means the tab character should
 not 4 spaces.
 
 ### Spacing
-There should be a space between all binary (`=`, `==`, `<(=)`, `>(=)`, `!=`) and trinary (`?:`) operators and their operands. There should not be a spacing between unary operators (`!`, `~`, `++`, `--`) and their operands.
+There should be a space between all binary (`=`, `==`, `<(=)`, `>(=)`, `!=`) and trinary (`?:`) operators and their operands. There should not be a spacing between unary operators (`!`, `~`, `++`, `--`) and their operands. Note that this rule can be overruled in the case where it improves readability, especially with operator precedence:
+```dm
+var/x = a*b + a*c
+```
 
-#### Non-final : control spacing
-There should also be a space between control flow keywords and their parenthesis: `if (var)`
-
-Code should be manually aligned if it improves readability. However it should be aligned with spaces in this case, to prevent the alignment breaking on different tab sizes. This only applies to decorative alignment: indentation is done by tabs as above.
+Code should be manually aligned if it improves readability. However it should be aligned **with spaces** in this case, to prevent the alignment breaking on different tab sizes. This only applies to decorative alignment: indentation is done by tabs as above.
 
 ### Line terminators
 While the semicolon is a legal line terminator for DM, it is entirely redundant. Lines should not end with a semicolon.
@@ -145,25 +145,3 @@ All systems and implementations should strive to be designed with Byond's object
 * Type lists and hard-coded type checking for behaviour in general systems
 
 * Type checks on src - this is a clear sign you've gone wrong
-
-# Other languages.
-## HTML
-* HTML tags must be fully lowercase.
-* No spaces around the `=` sign in an element's attributes.
-* There must always be **single** quotes around the values of attributes.
-* Using the `style` attribute is not allowed.
-* Self-closing HTML tags must end in ` />`, including a space before the `/`.
-
-### IE 8, BYOND, and UTF-8.
-#### IE 8
-While BYOND defaults to IE 7 for interfaces, it is possible to bump this up to the highest IE version on the client's system (including Edge on Windows 10) by adding the following meta tag: `<meta http-equiv="X-UA-Compatible" content="IE=edge" />`.
-Because the effect of this is based on the user's system, IE 8 is the highest IE version that can be guaranteed, because higher IE versions do not work on Windows XP, which is the minimum OS we support.
-
-All HTML code must be usable in **Internet Explorer 8**. Usable means that no loss of functionality incurs on IE8. Appearance-only things do not necessarily need to work in IE8.
-
-#### UTF-8
-While BYOND itself uses [Windows-1252](https://en.wikipedia.org/wiki/Windows-1252), you can send UTF-8 to the client in HTML interfaces **if the charset is specified in the HTML**. When you write DM code with a special, UTF-8 character, BYOND actually reads a garbled mess, however because it sends the text to the client literally, IE is still able to parse this as Unicode.
-
-To get to the point: all HTML interfaces **must** specify **UTF-8** as charset in the HTML (`<meta http-equiv="content-type" charset="utf-8" />`). The code files that generate the interface **must** be encoded as UTF-8.
-
-**Note**: While this is nice, UI frameworks like NanoUI and HTML Interface **do not support this**, and while you should still encode the file as UTF-8, you should not use any characters outside of strict 7-bit ASCII.
