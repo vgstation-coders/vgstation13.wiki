@@ -1,4 +1,7 @@
 # /vg/station coding standards
+## Non-final
+Some parts of the standards are non-final, and do not have to be followed. Updates to the standards will be announced to contributors using Discord and the IRC. Non-final sections are subtitled as such.
+
 ## Object definitions
 All paths should be absolute, up to variable definitions: BYOND permits relative pathing, however this is worse for readability and make searching for specific procs or variables **much** harder.
 
@@ -125,6 +128,7 @@ not 4 spaces.
 ### Spacing
 There should be a space between all binary (`=`, `==`, `<(=)`, `>(=)`, `!=`) and trinary (`?:`) operators and their operands. There should not be a spacing between unary operators (`!`, `~`, `++`, `--`) and their operands.
 
+#### Non-final : control spacing
 There should also be a space between control flow keywords and their parenthesis: `if (var)`
 
 Code should be manually aligned if it improves readability. However it should be aligned with spaces in this case, to prevent the alignment breaking on different tab sizes. This only applies to decorative alignment: indentation is done by tabs as above.
