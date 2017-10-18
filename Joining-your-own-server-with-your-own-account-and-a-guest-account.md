@@ -4,6 +4,8 @@
 4. Open up the Dream Daemon, select your .dmb file and hit go
 5. Hit the little yellow button above the stop button in Dream Daemon to join 
 6. Log out on BYOND
-7. Hit the little yellow icon again
+7. Hit the little yellow button again
+
+![yellow icon](https://user-images.githubusercontent.com/8468269/31735049-e7ec573c-b440-11e7-9571-e11cb0b9dd08.png)
 
 You should now be logged in with two admin accounts without too much hassle.
