@@ -5,15 +5,15 @@ Common standard requirements are:
 
 Absolute pathing is where every verb, proc, and type is preceded by its full path tree up to the highest sensible type. You won't have to go past mob, area, obj, or turf, but you will have to include those in the path if they're necessary. Let's look at an example:
 
-    /obj/item/fork`  
+    /obj/item/fork  
        name = "fork"
 
        proc/eyestab(var/mob/target)
 
 Ignoring the unrealistic nature of this particular chunk of code, this is an example of relative pathing, where the proc is not preceded by its type but is tabbed under it. This makes code harder to read, edit, maintain, and bugfix. We'd much rather have
 
-    /obj/item/fork`  
-        name = "fork"`
+    /obj/item/fork
+        name = "fork"
 
     /obj/item/fork/proc/eyestab(var/mob/target)
 
