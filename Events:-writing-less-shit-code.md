@@ -11,69 +11,53 @@ Let's start this off with an example. Say you had a machine that tracked a mob's
 This is terrible. It fragments the code, makes maintaining the code harder, etc...
 
 An event is an action on an object that anybody can listen to, and be notified when said object does this action.
-With our movement tracking machine example the machine could listen to the `on_moved` event on the mob in question.
+With our movement tracking machine example the machine could listen to the `moved` event on the mob in question.
 When this even triggers it can do whatever it needs to do.
 
 # That sounds great! How do I use them?
-Events are datums on the owning atom, their variable names begin with `on_`. A full list of events will be made soon™.
+The full list of events, and their parameters, is in `code/_hooks/events.dm`
 
 ## Listening to events.
 
-To register to be notified of an event, you call the `Add()` proc on the corresponding event datum. For example:
+To register to be notified of an event, you call the `register_event()` proc on the datum on which the event is invoked. For example:
 
 ``` DM
-on_moved_key = my_mob.on_moved.Add(src, "mob_moved")
+my_mob.register_event(/event/moved, src, .proc/mob_moved)
 ```
 
-`Add()` takes 2 arguments:
-* The object that is listening.
-* The proc to be called when the event triggers.
+`register_event()` takes 3 arguments:
+* The type of the event that you're interested in.
+* The object that owns the proc that will be called when the event is invoked.
+* The proc to be called when the event is invoked.
 
-It returns a 'key' that can be used in the `event.Remove()` proc to stop listening. This key system will likely be deprecated in the future.
-
-To stop listening, you call `Remove()` on the event datum in question, passing it the key from `Add()` as argument:
+To stop listening, you call `unregister_event()` on the event datum in question, passing the same arguments.
 
 ``` DM
-my_mob.on_moved.Remove(on_moved_key)
+my_mob.unregister_event(/event/moved, src, .proc/mob_moved)
 ```
 
-The proc name passed as the second argument to `Add()` will be called with 1 argument: A list of arguments passed from the event's invocation.
-The contents of this list are different on an event-to-event basis.
+The proc name passed as the third argument to `register_event()` will be called with a list of arguments passed from the event's invocation.
+The contents of this list are different on an event-to-event basis, and are documented next to the definition of the event type.
 
 ## The specific event I want doesn't exist!
 Fear not! Adding events is not frowned upon and incredibly simple!
 
 ### Creating an event
-To add an event, first you'll have to define a variable for it:
+To add an event, first you'll have to define a type for it, inside `code/_hooks/events.dm`:
 
 ``` DM
-/obj/machinery
-	var/event/on_power_change
+/event/power_changed
 ```
-
-Then you have to create and delete the event in question in `New()` and `Destroy()` respectively:
-
-``` DM
-/obj/machinery/New()
-	. = ..()
-	on_power_change = new(owner = src)
-
-/obj/machinery/Destroy()
-	. = ..()
-	qdel(on_power_change)
-	on_power_change = null
-```
-
-**Notes:**
-* Due to N3X15 not understanding DM, the owner must be set via `owner = src` in `new`'s arguments, this is also something that will be deprecated in the future.
-* You should always create the event in `New()`, do not create it at the variable definition level (`var/.../myvar = new`) as this will break when pooling gets involved.
-
 
 ### Invoking an event
 So now you have your shiny event ready for action, how do you trigger it? It's simple: just use `INVOKE_EVENT`!
 
-`INVOKE_EVENT` is a simple macro to handle triggering the event, it takes 2 arguments:
+`INVOKE_EVENT` is a simple macro to handle triggering the event, it takes at least 2 arguments:
+* The datum to invoke the event on.
 * The event to invoke.
-* The list of arguments to be passed down to any potential listeners.
+* OPTIONAL: The list of arguments to be passed down to any potential listeners.
 
-For example: The `on_moved` event gets invoked in `atom/movable/Move()`.
+For example: The `/event/moved` event gets invoked in `atom/movable/Move()`, like this:
+```
+INVOKE_EVENT(src, /event/moved, "mover" = src)
+```
